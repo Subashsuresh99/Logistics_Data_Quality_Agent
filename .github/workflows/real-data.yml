@@ -1,0 +1,20 @@
+name: Real dataset evaluation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python run.py --real --approve | tee real-results.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-dataset-evaluation
+          path: real-results.txt
