@@ -8,7 +8,7 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker)
 
 ## Project overview
-Transportation analytics require reliable input data. Logistics DataGuard demonstrates an end-to-end Python and SQL workflow for detecting suspect records, generating constrained remediation recommendations, validating AI output, requiring human approval and displaying quality metrics. The optional live LLM is not allowed to execute code or invent replacement values.
+This prototype checks transportation records for missing values, invalid distances, timestamps, zone IDs and repeated rows. It produces a remediation plan, separates suspect records after approval and displays the results in Streamlit. The optional LLM cannot execute code or invent replacement values.
 
 ## Key features
 - Public NYC TLC Parquet ingestion and reproducible offline fixture.
@@ -57,6 +57,14 @@ pip install -r requirements.txt
 python -m pytest -q
 streamlit run app.py
 ```
+For Windows PowerShell, activation is optional. Run these commands from the repository folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
 Select the synthetic fixture for an offline demo, or NYC TLC to download public data. Generate, review and approve the plan before exporting retained and quarantined records.
 
 ## Dataset
@@ -99,7 +107,7 @@ Set OPENAI_API_KEY in your environment; optionally set LLM_MODEL (default gpt-4.
 | Retained pass rate | 100% |
 | Retention | 28.57% |
 
-Four automated tests passed locally: fixture, approval gate, invalid plan rejection and SQL persistence. The after rate excludes quarantined rows; it does not mean source values were repaired. The illustration is a result chart, not a dashboard screenshot.
+Four automated tests passed locally, and the [GitHub Actions test workflow also passed](https://github.com/Subashsuresh99/Logistics_Data_Quality_Agent/actions/runs/46885319481). Test cases: fixture, approval gate, invalid plan rejection and SQL persistence. The after rate excludes quarantined rows; it does not mean source values were repaired. The illustration is a result chart, not a dashboard screenshot.
 
 ## Real dataset evaluation
 Run the Real dataset evaluation workflow under GitHub Actions manually, or use the real-data CLI command. Download the workflow artifact for the measured report. Real-data execution is pending because the local environment could not resolve the dataset host. The dashboard and live LLM have not been runtime-verified.
@@ -129,4 +137,4 @@ docker run --rm -p 8501:8501 logistics-dataguard
 Open localhost:8501. Docker build is not yet verified.
 
 ## Limitations and future work
-Production trip identity, stronger schema checks, PostgreSQL, transactional run-level lineage, authenticated deployment and comparative LLM evaluation. The agent is intentionally constrained; no autonomous repair or superior AI accuracy is claimed.
+Production trip identity, stronger schema checks, PostgreSQL, transactional run-level lineage, authenticated deployment and comparative LLM evaluation. The agent is intentionally constrained; no autonomous repair or superior AI accuracy is claimed. AI assistance was used to develop the initial prototype and documentation. Real-data evaluation and independent hands-on verification remain necessary.
